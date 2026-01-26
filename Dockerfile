@@ -1,4 +1,6 @@
-FROM eclipse-temurin:21.0.9_10-jre-jammy
+# syntax=docker/dockerfile:1.7
+
+FROM eclipse-temurin:21.0.9_10-jre-jammy@sha256:cc11c035bb25cc709d7b1e3f43cbff15d69e06e2dba23eec431b64627d27e705
 
 LABEL maintener="TemporalHQ"
 LABEL description="Hytale server with OAuth authentication support"
@@ -16,20 +18,26 @@ ENV HYTALE_PORT=5555 \
     JAVA_XMX=2G
 
 RUN apt-get update && \
-    apt-get install -y wget curl jq unzip && \
+    apt-get install -y --no-install-recommends jq ca-certificates && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-WORKDIR /opt/hytale
-RUN mkdir -p logs mods universe
+RUN groupadd -r hytale && \
+    useradd -r -g hytale -u 10001 -d /opt/hytale -s /sbin/nologin hytale
 
-COPY entrypoint.sh /entrypoint.sh
-COPY configure.sh /configure.sh
-RUN chmod +x /entrypoint.sh /configure.sh
+WORKDIR /opt/hytale
+RUN mkdir -p logs mods universe && \
+    chown -R hytale:hytale /opt/hytale
+
+COPY --chown=hytale:hytale entrypoint.sh /entrypoint.sh
+COPY --chown=hytale:hytale configure.sh /configure.sh
+RUN chmod 750 /entrypoint.sh /configure.sh
 
 EXPOSE ${HYTALE_PORT}
 
 VOLUME ["/opt/hytale/universe", "/opt/hytale/logs", "/opt/hytale/mods"]
+
+USER hytale
 
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["start"]
