@@ -14,33 +14,41 @@ echo "=================================================="
 wait_for_oauth() {
     echo "⚠️  OAuth Authentication required!"
     echo ""
-    echo "📋 Instructions:"
-
-    java -jar "${HYTALE_JAR}" auth login device 2>&1 | tee /tmp/auth_output.log &
-    AUTH_PID=$!
-
-    TIMEOUT=600
-    ELAPSED=0
-
-    while kill -0 $AUTH_PID 2>/dev/null; do
-        sleep 1
-        ELAPSED=$((ELAPSED + 1))
-        
-        if [ $ELAPSED -ge $TIMEOUT ]; then
-            echo "❌ Authentication timeout (${TIMEOUT}s)"
-            kill $AUTH_PID 2>/dev/null || true
-            exit 1
-        fi
-    done
+    echo "📋 Authentication instructions:"
+    echo "   The server will start in interactive console mode"
+    echo "   Type the following command in the console:"
+    echo "   > auth login device"
+    echo ""
+    echo "   Then follow the OAuth instructions displayed"
+    echo ""
+    echo "Starting server in console mode..."
+    echo ""
     
-    wait $AUTH_PID
+    # Create a temporary file with the auth command
+    cat > /tmp/auth_commands.txt <<EOF
+auth login device
+EOF
+    
+    # Start the server with pre-filled auth command via stdin
+    cd "${HYTALE_DIR}"
+    timeout 600 java -Xms${JAVA_XMS} -Xmx${JAVA_XMX} \
+        -jar "${HYTALE_JAR}" \
+        --asset "${ASSETS_ZIP}" < /tmp/auth_commands.txt 2>&1 | tee /tmp/auth_output.log
+    
     EXIT_CODE=$?
     
-    if [ $EXIT_CODE -eq 0 ]; then
+    if [ -f "${AUTH_FILE}" ]; then
+        echo ""
         echo "✅ Authentication successful!"
+        echo "   The auth.enc file has been created"
         return 0
     else
+        echo ""
         echo "❌ Authentication failed"
+        echo "   The auth.enc file was not created"
+        echo ""
+        echo "Please try again manually:"
+        echo "   docker-compose run --rm hytale-server auth"
         exit 1
     fi
 }
