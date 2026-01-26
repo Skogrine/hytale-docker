@@ -74,7 +74,6 @@ We believe in recognizing security researchers who help us:
 
 - **Public Credit:** We'll credit you in the security advisory (unless you prefer to remain anonymous)
 - **Release Notes:** Your contribution will be mentioned in release notes
-- **Hall of Fame:** We maintain a SECURITY_HALL_OF_FAME.md file
 
 ## 🛡️ Security Best Practices
 
