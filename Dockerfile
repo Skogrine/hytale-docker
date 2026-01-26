@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21.0.5_11-jre-jammy
+FROM eclipse-temurin:21.0.9_10-jre-jammy
 
 LABEL maintener="TemporalHQ"
 LABEL description="Hytale server with OAuth authentication support"
