@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  hytale-server:
+    build: .
+    container_name: hytale-server
+    restart: unless-stopped
+
+    ports:
+      - "5555:5555"
+
+    environment:
+      # Port du serveur
+      - HYTALE_PORT=5555
+      
+      # Configuration du serveur (paramétrable)
+      - SERVER_NAME=Mon Serveur Hytale
+      - MOTD=Bienvenue sur mon serveur !
+      - PASSWORD=
+      - MAX_PLAYERS=100
+      - MAX_VIEW_RADIUS=32
+      
+      # Paramètres par défaut
+      - DEFAULT_WORLD=default
+      - DEFAULT_GAMEMODE=Adventure
+      
+      # Mémoire Java (ajustez selon vos besoins)
+      - JAVA_XMS=1G
+      - JAVA_XMX=3G
+      
+      # Authentification OAuth
+      # Option 1: Authentifiez-vous manuellement une fois (RECOMMANDÉ)
+      #   docker-compose run --rm hytale-server auth
+      # Le fichier auth.enc sera créé et persisté automatiquement
+      
+      # Option 2: Activer l'authentification interactive au premier démarrage
+      # - HYTALE_AUTO_AUTH=true
+    
+    volumes:
+      # FICHIERS REQUIS (à monter depuis votre machine)
+      - ./HytaleServer.jar:/opt/hytale/HytaleServer.jar:ro
+      - ./Assets.zip:/opt/hytale/Assets.zip:ro
+      
+      # DONNÉES PERSISTANTES
+      # Monde(s) du serveur
+      - ./universe:/opt/hytale/universe
+      
+      # Logs du serveur
+      - ./logs:/opt/hytale/logs
+      
+      # Mods (si vous en avez)
+      - ./mods:/opt/hytale/mods
+      
+      # FICHIERS DE CONFIGURATION
+      # Configuration principale (sera créée automatiquement si absente)
+      - ./config.json:/opt/hytale/config.json
+      
+      # Authentification (sera créée lors du login OAuth)
+      - ./auth.enc:/opt/hytale/auth.enc
+      
+      # Listes et permissions (optionnel)
+      - ./bans.json:/opt/hytale/bans.json
+      - ./permissions.json:/opt/hytale/permissions.json
+      - ./whitelist.json:/opt/hytale/whitelist.json
+
+    # Ressources (ajustez selon vos besoins)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+    
+    # Pour l'authentification interactive
+    stdin_open: true
+    tty: true
+  
+networks:
+  default:
+    name: hytale-network

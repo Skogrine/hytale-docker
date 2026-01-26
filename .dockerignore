@@ -1,0 +1,60 @@
+# Fichiers sensibles - NE JAMAIS inclure dans l'image
+auth.enc
+*.enc
+.env
+*.key
+*.pem
+*.p12
+config.json
+
+# Données de serveur
+universe/
+logs/
+mods/
+
+# Fichiers de configuration utilisateur
+bans.json
+permissions.json
+whitelist.json
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+Dockerfile
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Backups
+*.backup
+*.bak
+*.old
+backup/
+
+# Logs
+*.log
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
