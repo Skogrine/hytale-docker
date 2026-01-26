@@ -23,8 +23,6 @@ RUN apt-get update && \
 WORKDIR /opt/hytale
 RUN mkdir -p logs mods universe
 
-COPY Assets.zip /Assets.zip
-COPY HytaleServer.jar HytaleServer.jar
 COPY entrypoint.sh /entrypoint.sh
 COPY configure.sh /configure.sh
 RUN chmod +x /entrypoint.sh /configure.sh
