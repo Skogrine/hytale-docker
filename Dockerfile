@@ -3,7 +3,7 @@ FROM eclipse-temurin:21.0.9_10-jre-jammy
 LABEL maintener="TemporalHQ"
 LABEL description="Hytale server with OAuth authentication support"
 LABEL org.opencontainers.image.source="https://github.com/Skogrine/hytale-docker"
-LABEL org.opencontainers.image.version="1.0.0"
+LABEL org.opencontainers.image.version="1.2.0"
 
 ENV HYTALE_PORT=5555 \
     SERVER_NAME="Hytale Server" \
