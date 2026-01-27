@@ -5,9 +5,11 @@
 We release patches for security vulnerabilities in the following versions:
 
 | Version | Supported          | Status |
-| ------- | ------------------ | ------ |
-| 1.x.x   | :white_check_mark: | Active development |
-| < 1.0   | :x:                | Not supported |
+| ------- | ----------------- | ------ |
+| 2.x.x   | :white_check_mark: | In active development |
+| 1.x.x   | :white_check_mark: | Maintained with bug fixes until v2 release |
+| < 1.0   | :x:               | Not supported |
+
 
 **Note:** We recommend always using the latest version to ensure you have all security patches.
 
