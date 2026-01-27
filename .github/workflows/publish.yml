@@ -4,8 +4,6 @@ on:
   push:
     tags:
       - "v*"
-    branches:
-      - main
 
 env:
   GHCR_IMAGE: ghcr.io/skogrine/hytale-server
