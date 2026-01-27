@@ -7,7 +7,7 @@ LABEL description="Hytale server with OAuth authentication support"
 LABEL org.opencontainers.image.source="https://github.com/Skogrine/hytale-docker"
 LABEL org.opencontainers.image.version="1.2.0"
 
-ENV HYTALE_PORT=5555 \
+ENV HYTALE_PORT=5520 \
     SERVER_NAME="Hytale Server" \
     MOTD="" \
     MAX_PLAYERS=100 \
@@ -33,7 +33,7 @@ COPY --chown=hytale:hytale entrypoint.sh /entrypoint.sh
 COPY --chown=hytale:hytale configure.sh /configure.sh
 RUN chmod 750 /entrypoint.sh /configure.sh
 
-EXPOSE ${HYTALE_PORT}
+EXPOSE ${HYTALE_PORT}/udp
 
 VOLUME ["/opt/hytale/universe", "/opt/hytale/logs", "/opt/hytale/mods"]
 
