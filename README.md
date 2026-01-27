@@ -13,6 +13,9 @@ Unofficial Docker image for hosting a **Hytale Server**, featuring:
 Published on **GitHub Container Registry (GHCR)**:  
 `ghcr.io/skogrine/hytale-server:latest`
 
+Or on Docker Registry:
+`temporalhq/hytale-server:latest`
+
 ---
 
 ## 🚀 Quick Start
