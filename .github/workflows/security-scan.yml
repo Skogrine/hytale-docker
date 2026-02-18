@@ -29,7 +29,7 @@ jobs:
         run: docker build -t hytale-server:test .
 
       - name: Run Trivy scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.34.0
         with:
           image-ref: hytale-server:test
           format: table
